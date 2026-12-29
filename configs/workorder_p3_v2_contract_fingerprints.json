@@ -1,0 +1,8 @@
+{
+  "version": "1.1",
+  "purpose": "自然度增强句式库契约指纹清单；与基础契约清单独立维护",
+  "base_contract_fingerprints_sha256": "1522227d925bb4a57666dd39ec3e1c95849ab5a1e95312de6ec1ea70e4331556",
+  "contracts": {
+    "workorder_p3_natural_styles_v2.yaml": "ddcd9d74dde1b05bbaab95140d71d33a9ff983ee2613b4005e258e01602b533e"
+  }
+}

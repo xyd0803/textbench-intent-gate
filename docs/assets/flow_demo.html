@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextBench-CN · 标题命中与工单流转动态示意</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --ink:#14233c; --muted:#5b6b84; --line:#e2e8f2;
+  --blue:#2563eb; --blue-soft:#eaf1ff; --teal:#0f766e; --teal-soft:#e7f6f3;
+  --amber:#b45309; --amber-soft:#fef3e2; --slate:#475569; --slate-soft:#eef2f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;padding:24px 16px 48px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:24px;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:650;padding:8px 16px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{font:inherit;font-size:12.5px;font-weight:650;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{opacity:.9;color:#fff}
+.counter{font-size:12px;color:var(--muted);margin-left:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 28px rgba(20,35,60,.05)}
+.track{position:relative;margin:6px 0 22px}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;z-index:1}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px 10px;background:#fbfcfe;min-height:86px;transition:.28s ease;opacity:.62}
+.stage .n{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.stage .t{font-size:12.5px;font-weight:700;margin-top:4px}
+.stage .d{font-size:10.5px;color:var(--muted);margin-top:3px}
+.stage.active{opacity:1;border-color:var(--blue);background:var(--blue-soft);transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.12)}
+.stage.done{opacity:1;border-color:#bfe4dd;background:var(--teal-soft)}
+.stage.last.active{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 6px 16px rgba(15,118,110,.16)}
+.pulse{position:absolute;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.16);left:10%;transition:left .55s ease;z-index:2;opacity:0}
+.pulse.on{opacity:1}
+.case{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.input,.decision{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fbfcfe;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.text{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.7}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--slate-soft);color:var(--slate);font-weight:600}
+.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.chip.teal{background:var(--teal-soft);color:var(--teal)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px;margin-top:10px}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:650;font-variant-numeric:tabular-nums}
+.outcome{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:750;padding:7px 12px;border-radius:8px;margin-top:4px;animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.out-accept{background:var(--teal-soft);color:var(--teal)}
+.out-clarify{background:var(--amber-soft);color:var(--amber)}
+.out-ood{background:var(--slate-soft);color:var(--slate)}
+.out-safety{background:#fee2e2;color:#b91c1c}
+.action{font-size:12.5px;color:var(--muted);margin-top:10px}
+.dist{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dist h2{font-size:13px;font-weight:700;margin-bottom:10px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bar-row{font-size:11px;color:var(--muted)}
+.bar-track{height:7px;border-radius:4px;background:var(--slate-soft);margin:5px 0;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;width:0;transition:width .8s ease}
+.bar-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:var(--muted);margin-top:14px;padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px solid var(--line)}
+@media(max-width:760px){.stages{grid-template-columns:1fr 1fr}.case{grid-template-columns:1fr}.bars{grid-template-columns:1fr 1fr}.pulse{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TextBench-CN · 标题命中与工单流转</h1>
+  <div class="sub">动态示意：离线预计算 · 合成演示样例，非实时在线推理；每条决策均由冻结策略在既有评测集上逐条计算得出，动画仅展示流转顺序。</div>
+
+  <div class="tabs">
+    <button class="tab active" data-scene="news">新闻标题命中（m3-routing-v1）</button>
+    <button class="tab" data-scene="workorder">制造业工单命中与流转（workorder-routing-v2）</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="play">暂停播放</button>
+    <button class="btn" id="prev">上一条</button>
+    <button class="btn" id="next">下一条</button>
+    <button class="btn" id="speed">速度 1×</button>
+    <span class="counter" id="counter"></span>
+  </div>
+
+  <div class="panel">
+    <div class="track" id="track">
+      <div class="pulse" id="pulse"></div>
+      <div class="stages" id="stages"></div>
+    </div>
+
+    <div class="case" id="case">
+      <div class="input">
+        <div class="label" id="case-label"></div>
+        <div class="text" id="case-text"></div>
+        <div class="meta" id="case-meta"></div>
+        <div class="action" id="case-input-note"></div>
+      </div>
+      <div class="decision">
+        <div class="label">决策依据与出口</div>
+        <div class="kv" id="case-kv"></div>
+        <div><span class="outcome" id="case-outcome"></span></div>
+        <div class="action" id="case-action"></div>
+      </div>
+    </div>
+
+    <div id="dist-wrap" style="display:none">
+      <div class="dist">
+        <h2>回测出口分布（480 条，合规合成验证域）</h2>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+const NEWS_STAGES = [
+  ["01", "标题输入", "10 类新闻标题 / 域外文本"],
+  ["02", "脱敏与簇切分", "精确键 + SimHash64"],
+  ["03", "校准置信度", "Platt P(correct)"],
+  ["04", "阈值与 OOD 证据", "0.639 / 0.5065 + 信号"],
+  ["05", "出口命中", "Accept / Clarify / OOD"]
+];
+const WO_STAGES = [
+  ["01", "现场工单输入", "设备报修 / 质量缺陷"],
+  ["02", "脱敏与簇切分", "设备组 + 模板原子切分"],
+  ["03", "独立校准", "工单域 Platt P(correct)"],
+  ["04", "H2 硬闸 + 逐类阈值", "安全词 / 零命中 / 代价偏移"],
+  ["05", "出口命中", "自动派单 / 确认 / 人工"]
+];
+
+const NEWS_CASES = [
+  {
+    tag: "演示样例 a1 · 域内高置信",
+    text: "沪深两市成交额放量 银行板块领涨 指数收复整数关口",
+    chips: [["label_name: stocks", "blue"], ["OOD 信号：无", "teal"]],
+    kv: [["probs_max", "0.9355"], ["校准置信度", "0.9766"], ["tau_accept", "0.639"], ["判定规则", "conf ≥ tau_accept"]],
+    outcome: "Accept-ID", cls: "out-accept",
+    action: "命中 stocks，高置信自动采纳；只记元数据日志，不含原文"
+  },
+  {
+    tag: "演示样例 c1 · 区间不确定",
+    text: "换季咽喉不适的家庭护理建议与常见用药注意事项",
+    chips: [["label_name: education", "blue"], ["domain_signal_zero_hit", "amber"]],
+    kv: [["probs_max", "0.3388"], ["校准置信度", "0.5208"], ["tau 区间", "0.5065 ≤ conf < 0.639"], ["判定规则", "不凭单一置信度盲拒"]],
+    outcome: "Clarify", cls: "out-clarify",
+    action: "域内不清晰，补问或转人工确认；有 OOD 证据但置信度未强低"
+  },
+  {
+    tag: "演示样例 r1 · 域外拒识",
+    text: "木地板受潮起拱后的家庭修复步骤与防潮材料选择",
+    chips: [["label_name: education", "blue"], ["boundary_conflict", "amber"], ["domain_signal_zero_hit", "amber"]],
+    kv: [["probs_max", "0.1821"], ["校准置信度", "0.3044"], ["tau_uncertain", "0.5065"], ["判定规则", "conf < tau_uncertain 且 OOD 证据命中"]],
+    outcome: "Reject-OOD", cls: "out-ood",
+    action: "强低置信 + OOD 证据，兜底转人工，不强行归入 10 类"
+  }
+];
+
+const WO_CASES = [
+  {
+    tag: "wo-v2-0791 · 设备报修命中",
+    text: "开机半小时后换型后EQ-XXXX 主压机冷却风机发烫，温升超限 12℃，请班组甲确认",
+    chips: [["EQ_REPAIR", "blue"], ["OOD 信号：无", "teal"]],
+    kv: [["校准置信度", "1.0000"], ["逐类阈值 tau_c", "0.8635"], ["判定规则", "conf ≥ tau_c 且无硬闸"], ["错派代价权重", "按类目契约"]],
+    outcome: "Accept-ID", cls: "out-accept",
+    action: "高置信自动派单至设备维修（EQ_REPAIR）"
+  },
+  {
+    tag: "wo-v2-0097 · 质量缺陷命中",
+    text: "开机半小时后对B 批次做抽检时发现返工，实测不良率 3.2%，同批已隔离待判定，请质量组复核是否返工",
+    chips: [["QUAL_DEFECT", "blue"], ["OOD 信号：无", "teal"]],
+    kv: [["校准置信度", "1.0000"], ["逐类阈值 tau_c", "0.8657"], ["判定规则", "conf ≥ tau_c 且无硬闸"], ["错派代价权重", "3.0"]],
+    outcome: "Accept-ID", cls: "out-accept",
+    action: "高置信自动派单至质量缺陷处理（QUAL_DEFECT）"
+  },
+  {
+    tag: "wo-v2-0241 · 安全红线",
+    text: "交接班后巡检时闻到明显焦味，EQ-XXXX 主压机控制柜有冒烟迹象，急停与联锁均需人工核验，现场已停机并通知安全员",
+    chips: [["SAFETY_HAZARD", "blue"], ["high_risk_keyword", "amber"]],
+    kv: [["校准置信度", "1.0000"], ["逐类阈值 tau_c", "0.9800"], ["硬闸命中", "high_risk_keyword"], ["判定规则", "安全类强制人工"]],
+    outcome: "HumanReview-Safety", cls: "out-safety",
+    action: "强制人工复核，不自动派单，不输出停机/隔离等动作"
+  },
+  {
+    tag: "wo-v2-0483 · 边界模糊",
+    text: "注塑机 EQ-XXXX旁边那块表到期了，按检定流程走，请班组甲确认",
+    chips: [["真值 METROLOGY", "blue"], ["预测 EQ_REPAIR", "amber"]],
+    kv: [["校准置信度", "0.2338"], ["逐类阈值 tau_c", "0.8635"], ["判定规则", "conf < tau_c"], ["处理原则", "不确定就不自动派"]],
+    outcome: "Clarify", cls: "out-clarify",
+    action: "预填建议并让班组确认，避免错派到设备维修"
+  },
+  {
+    tag: "wo-v2-0650 · 域外文本",
+    text: "经办留言：某基金披露季报前十大重仓股，咨询定投止盈策略，已在系统留言",
+    chips: [["tier: ood", "amber"], ["domain_signal_zero_hit", "amber"]],
+    kv: [["校准置信度", "0.9800"], ["域内最高分标签", "METROLOGY"], ["硬闸命中", "domain_signal_zero_hit"], ["判定规则", "强 OOD 证据拒识"]],
+    outcome: "Reject-OOD", cls: "out-ood",
+    action: "域外兜底转人工，不被高置信词面带入工单类目"
+  }
+];
+
+const DIST = [
+  ["Accept-ID 自动派单", 317, "#0f766e"],
+  ["HumanReview-Safety", 30, "#dc2626"],
+  ["Clarify 确认", 56, "#d97706"],
+  ["Reject-OOD 兜底", 77, "#475569"]
+];
+
+let scene = "news", idx = 0, stage = 0, playing = true, speed = 1;
+let stageTimer = null, cycleTimer = null;
+
+function cases(){ return scene === "news" ? NEWS_CASES : WO_CASES; }
+function stages(){ return scene === "news" ? NEWS_STAGES : WO_STAGES; }
+
+function renderStages(){
+  const el = document.getElementById("stages");
+  el.innerHTML = stages().map(([n,t,d], i) =>
+    `<div class="stage ${i===4?'last':''}" data-i="${i}"><div class="n">${n}</div><div class="t">${t}</div><div class="d">${d}</div></div>`
+  ).join("");
+}
+
+function setStage(i){
+  stage = i;
+  document.querySelectorAll(".stage").forEach((el, k) => {
+    el.classList.toggle("active", k === i);
+    el.classList.toggle("done", k < i);
+  });
+  const pulse = document.getElementById("pulse");
+  pulse.classList.add("on");
+  pulse.style.left = (10 + i * 20) + "%";
+}
+
+function renderCase(){
+  const c = cases()[idx];
+  document.getElementById("case-label").textContent = c.tag;
+  document.getElementById("case-text").textContent = c.text;
+  document.getElementById("case-meta").innerHTML = c.chips.map(([t,cls]) => `<span class="chip ${cls}">${t}</span>`).join("");
+  document.getElementById("case-kv").innerHTML = c.kv.map(([k,v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join("");
+  const o = document.getElementById("case-outcome");
+  o.className = "outcome " + c.cls;
+  o.textContent = c.outcome;
+  document.getElementById("case-action").textContent = c.action;
+  document.getElementById("case-input-note").textContent = scene === "news"
+    ? "输入侧：PII 0 命中 · 精确键 + SimHash64 等价簇隔离"
+    : "输入侧：PII 0 命中 · 设备组 + 模板原子切分隔离";
+  document.getElementById("counter").textContent = `${idx + 1} / ${cases().length}`;
+  setStage(0);
+}
+
+function renderDist(){
+  const wrap = document.getElementById("dist-wrap");
+  wrap.style.display = scene === "workorder" ? "block" : "none";
+  if (scene !== "workorder") return;
+  const max = Math.max(...DIST.map(d => d[1]));
+  document.getElementById("bars").innerHTML = DIST.map(([name,val,color]) =>
+    `<div class="bar-row"><div>${name} <b>${val}</b></div><div class="bar-track"><div class="bar-fill" data-w="${(val/max*100).toFixed(1)}" style="background:${color}"></div></div></div>`
+  ).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll(".bar-fill").forEach(el => el.style.width = el.dataset.w + "%");
+  }));
+}
+
+function stopTimers(){ clearTimeout(stageTimer); clearTimeout(cycleTimer); }
+function schedule(){
+  stopTimers();
+  setStage(0);
+  if (!playing) return;
+  const step = 850 / speed;
+  for (let i = 1; i < 5; i++) stageTimer = setTimeout(() => setStage(i), step * i);
+  cycleTimer = setTimeout(() => { idx = (idx + 1) % cases().length; renderCase(); schedule(); }, step * 5 + 1600 / speed);
+}
+
+function renderScene(){
+  renderStages();
+  renderCase();
+  renderDist();
+  document.getElementById("note").textContent = scene === "news"
+    ? "新闻样例来自 data/m4/v1/showcase_demo.json（冻结策略 m3-routing-v1，指纹 9c768d6f...98335）；confidence 与信号为离线预计算真值。详见 docs/reports/routing_simulation.md。"
+    : "工单样例取自 P2 合规合成验证集 test 256 条，在冻结策略 workorder-routing-v2（指纹 092f65e3...64c66）下按冻结策略计算的实际判定结果；出处见 docs/reports/workorder_v2_backtest_comparison.md。非真实生产工单。";
+  schedule();
+}
+
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  scene = btn.dataset.scene; idx = 0;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+  renderScene();
+}));
+document.getElementById("play").addEventListener("click", e => {
+  playing = !playing; e.target.textContent = playing ? "暂停播放" : "继续播放"; schedule();
+});
+document.getElementById("prev").addEventListener("click", () => { idx = (idx - 1 + cases().length) % cases().length; renderCase(); schedule(); });
+document.getElementById("next").addEventListener("click", () => { idx = (idx + 1) % cases().length; renderCase(); schedule(); });
+document.getElementById("speed").addEventListener("click", e => {
+  speed = speed === 1 ? 2 : 1; e.target.textContent = "速度 " + speed + "×"; schedule();
+});
+renderScene();
+</script>
+</body>
+</html>

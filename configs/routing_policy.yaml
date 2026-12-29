@@ -1,0 +1,79 @@
+# M3 · 方向 2 分级路由与双出口策略（冻结版本，禁止在测试集回选阈值）
+# 依据：docs/04（P9/P10、Q8 双出口）、docs/07（M3）、docs/reports/calibration_report.md
+# 门禁：方向 1→方向 2 四项硬门禁已全部通过；本策略仅在冻结校准集上标定。
+version: '1.0'
+policy_id: 'm3-routing-v1'
+generated_at: '2026-12-26T12:01:28Z'
+calibration_run_id: 'm3-calibration-20261226T120128Z'
+calibration_artifact: 'data/m3/v1/calibration_artifacts.json'
+calibration_policy_fingerprint: '9c768d6f9d8d3ee94654b2650daf24ebad2ce945f28ccb015c07fb8b68d98335'
+split_version: 'v1'
+calibration_contract:
+  source: 'dev'
+  calib_rows: 2000
+  holdout_rows: 7928
+  seed: 20261226
+  test_touched: false
+  benchmark_touched: false
+  method_note: '缓存仅含 probs_max/margin，故为 P(correct) 置信度二分类校准（Platt），不宣称完整温度缩放重归一化。'
+
+calibrator:
+  selected: 'platt_pmax'
+  coef: [1.0910892298351376]
+  intercept: 0.8125421477114181
+  input_signal: 'lr.probs_max'
+  output: 'P(correct)'
+
+thresholds:
+  tau_accept: 0.639
+  tau_uncertain: 0.5065
+  max_false_reject_accept: 0.05
+  max_false_reject_uncertain: 0.02
+  calib_false_reject_accept: 0.05
+  calib_false_reject_uncertain: 0.02
+  holdout_false_reject_accept: 0.056761
+  holdout_false_reject_uncertain: 0.021443
+
+exits:
+  accept: 'Accept-ID'
+  non_accept: ['Clarify', 'Reject-OOD']
+  semantics:
+    accept_id: 'conf >= tau_accept：按 10 类闭合世界输出类别'
+    clarify: 'tau_uncertain <= conf < tau_accept 且无充分 OOD 证据：域内不清晰，请求澄清；或 conf < tau_uncertain 但 OOD 证据不足时保守澄清'
+    reject_ood: 'conf < tau_uncertain 且存在 OOD 证据（域内信号零命中 / 规则冲突）：域外不支持'
+  hard_rule: '不凭域内单一置信度宣称域外；Reject-OOD 必须联合 OOD 证据，避免误拒代价失控。'
+
+ood_evidence:
+  signals:
+    - 'domain_signal_zero_hit'
+    - 'cross_class_rule_conflict'
+    - 'boundary_conflict'
+  source: 'configs/boundary_rules.yaml + 档位多信号分歧'
+  note: '当前 OOD 集为受控模板合成（G2 真实域外样本为 0），M4 结论须标注「仅模板合成」。'
+
+tiers:
+  registered:
+    - name: 'rule'
+      role: '确定性边界裁决与域内信号初筛'
+      evidence: 'docs/reports/rule_truth_report.md（31 条规则、14/14 参考案例）'
+      cost_level: 'low'
+    - name: 'tfidf_lr'
+      role: '主统计档位，提供 probs_max / margin 与类别预测'
+      evidence: 'docs/reports/baseline_report.md（test macro-F1 92.0886%、ECE 0.062786）'
+      cost_level: 'low'
+  excluded:
+    - name: 'tfidf_rf'
+      reason: 'test macro-F1 69.0731%、ECE 0.494781、sports 过预测 2.3 倍；保留为消融对照，不注册为路由档位'
+    - name: 'external_llm'
+      reason: 'M2 未授权，默认关闭；不得在离线仿真中假设实时调用'
+
+degradation:
+  technical_error: 'fail-closed：升级到可用档位，不可用时输出 Clarify 并记 degradation_reason，禁止无证据 Accept'
+  semantic_uncertainty: '双出口分离（Clarify / Reject-OOD），不盲目一律 fail-closed'
+  calibration_insufficient: '校准集未冻结或 ECE 超阈值时拒绝自动阈值，回退保守策略'
+
+logging:
+  path: 'data/m3/v1/decision_log.jsonl'
+  contains_text: false
+  fields: ['run_id', 'policy_id', 'policy_fingerprint', 'tier', 'outcome', 'calibrated_conf', 'threshold_version', 'ood_signals', 'degradation_reason', 'latency_ms']
+  forbidden: ['text', 'title', 'raw_probs', 'parent_id']

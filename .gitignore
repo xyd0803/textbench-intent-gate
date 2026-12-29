@@ -1,0 +1,86 @@
+# === 仓库卫生：严禁提交模型权重、原始数据、缓存与密钥 ===
+# 模型权重与分词器缓存
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.pkl
+*.bin.gz
+bert-base-chinese/
+models/
+saved/
+saved_dic/
+saved_dic1/
+checkpoints/
+
+# 数据集（原始/预处理产物，仅保留说明与脚本，不入库）
+data/
+data/raw/
+data/processed/
+*.csv
+*.tsv
+*.jsonl
+*.txt.tmp
+
+# 环境与密钥（最高优先级，绝不入库）
+.env
+.env.*
+*.key
+*.pem
+config.ini
+config.local.*
+credentials*
+
+# 日志与报告产物
+logs/
+*.log
+reports/
+runs/
+wandb/
+mlruns/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# IDE 与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 本地同步元数据
+.wbapp_*
+.wbapp_*.genie
+.sync/
+
+# === 报告与样例白名单（必须置于忽略规则之后）===
+# 仅放行审计报告/数据卡（.md）与小体量样例（sample_*.jsonl，约定 ≤100 行/≤20KB）；
+# 原始与大体量合成数据仍不入库，体积上限由人工纪律与评审保证（gitignore 无法按大小过滤）
+!docs/reports/
+!docs/reports/*.md
+!docs/samples/
+!docs/samples/sample_*.jsonl
+
+# 本地过程记录材料（仅本地留存）
+docs/01_结构化对话记录.md
+docs/0[0-9]_*.md
+docs/1[0-5]_*.md
+
+# 过程快照与空白抽检表（仅本地留存，不入库）
+docs/reports/*_checklist.md
+!docs/reports/workorder_v2_human_review_checklist.md
+docs/reports/*_before_*.md
+docs/reports/workorder_v2_blind_review_checklist_r1.md
+docs/reports/llm_external_validation_800_pass.md
+docs/reports/audit_report.md
+docs/reports/llm_accepted_data_card.md
+docs/reports/workorder_human_review_record.md
+docs/reports/workorder_p3_human_review_record.md

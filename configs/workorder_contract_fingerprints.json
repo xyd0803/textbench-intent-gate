@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "contracts": {
+    "workorder_classes.yaml": "a324386f1c5254955eb9479f8e649ce76b696cfacb9ca7ca4d26b969482ec34f",
+    "workorder_cost_matrix.yaml": "c43b9a8e420a5fa1e8bb647e24eb9aaa4e282f119ca40200806f533788100c22",
+    "workorder_synth_templates.yaml": "a259871e6ed9ffe79ecbbf377ce04e1f25745999b400ac3c6fd98441a97db6e9",
+    "workorder_synth_templates_full.yaml": "e9a4186ed2bff5a89388a45ff4ba4568afa43c15a9a00de1ff4d44d2142476da",
+    "workorder_synth_templates_v2.yaml": "73ad1498e0286df747909ab03f4c7e580d0c55328d99f78a2001a15f33b630ca",
+    "workorder_cost_matrix_v2.yaml": "0524488e02e1adc42e1749d79c9de8f3960b574fd68134c249872632db06ad9c",
+    "workorder_p3_natural_styles.yaml": "d98adde8e3b3c4b394f1e331fed1d1a435d02d195615a9762869b877f5cbaf2d"
+  }
+}

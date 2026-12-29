@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 350" width="980" height="350" role="img" aria-label="分级出口与业务流转：新闻标题三出口与制造业工单四出口及真实命中分布">
+  <rect width="980" height="350" rx="12" fill="#f8fafc"/>
+  <text x="26" y="32" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#14233c">分级出口与业务流转</text>
+  <text x="26" y="51" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5b6b84">同一套决策内核在两类文本上的出口映射；数字为冻结策略的离线评测结果，非实时在线推理</text>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Row 1: news -->
+    <text x="26" y="84" font-size="12.5" font-weight="700" fill="#1d4ed8">新闻标题分类 · m3-routing-v1</text>
+    <rect x="26" y="96" width="150" height="66" rx="8" fill="#eaf1ff" stroke="#93b4f5"/>
+    <text x="101" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">中文新闻标题</text>
+    <text x="101" y="145" text-anchor="middle" font-size="10.5" fill="#3b557a">10 类 + 域外文本</text>
+
+    <path d="M176 129 H206 M201 125 L207 129 L201 133 Z" fill="#94a3b8" stroke="none"/>
+
+    <rect x="210" y="96" width="228" height="66" rx="8" fill="#ffffff" stroke="#bfe4dd"/>
+    <text x="226" y="118" font-size="12" font-weight="700" fill="#0f766e">Accept-ID · 高置信接受</text>
+    <text x="226" y="137" font-size="10.5" fill="#5b6b84">全量 ID 汇总 83.9266%</text>
+    <text x="226" y="153" font-size="10" fill="#0f766e">归入 10 类之一</text>
+
+    <rect x="450" y="96" width="228" height="66" rx="8" fill="#ffffff" stroke="#f4d3a1"/>
+    <text x="466" y="118" font-size="12" font-weight="700" fill="#b45309">Clarify · 域内不清晰</text>
+    <text x="466" y="137" font-size="10.5" fill="#5b6b84">test 集占比 3.4952%</text>
+    <text x="466" y="153" font-size="10" fill="#b45309">补问或转人工确认</text>
+
+    <rect x="690" y="96" width="264" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="706" y="118" font-size="12" font-weight="700" fill="#475569">Reject-OOD · 域外拒识</text>
+    <text x="706" y="137" font-size="10.5" fill="#5b6b84">ood 集拒识 66.2873%</text>
+    <text x="706" y="153" font-size="10" fill="#475569">兜底转人工，不硬分类</text>
+
+    <line x1="26" y1="182" x2="954" y2="182" stroke="#e2e8f2"/>
+
+    <!-- Row 2: workorder -->
+    <text x="26" y="210" font-size="12.5" font-weight="700" fill="#0f766e">制造业设备报修 / 质量缺陷工单 · workorder-routing-v2</text>
+    <rect x="26" y="222" width="150" height="74" rx="8" fill="#e7f6f3" stroke="#7ecbc1"/>
+    <text x="101" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">现场工单文本</text>
+    <text x="101" y="270" text-anchor="middle" font-size="10.5" fill="#376662">口语 · 别名 · 模板</text>
+    <text x="101" y="285" text-anchor="middle" font-size="10" fill="#376662">校准 + H2 硬闸</text>
+
+    <path d="M176 259 H206 M201 255 L207 259 L201 263 Z" fill="#94a3b8" stroke="none"/>
+
+    <rect x="210" y="222" width="176" height="74" rx="8" fill="#ffffff" stroke="#bfe4dd"/>
+    <text x="224" y="244" font-size="11.5" font-weight="700" fill="#0f766e">Accept-ID</text>
+    <text x="224" y="264" font-size="16" font-weight="700" fill="#0f766e">317</text>
+    <text x="224" y="283" font-size="10.5" fill="#5b6b84">高置信自动派单</text>
+
+    <rect x="398" y="222" width="176" height="74" rx="8" fill="#ffffff" stroke="#f4d3a1"/>
+    <text x="412" y="244" font-size="11.5" font-weight="700" fill="#b45309">HumanReview-Safety</text>
+    <text x="412" y="264" font-size="16" font-weight="700" fill="#b45309">30</text>
+    <text x="412" y="283" font-size="10.5" fill="#5b6b84">安全红线强制人工</text>
+
+    <rect x="586" y="222" width="176" height="74" rx="8" fill="#ffffff" stroke="#f4d3a1"/>
+    <text x="600" y="244" font-size="11.5" font-weight="700" fill="#b45309">Clarify</text>
+    <text x="600" y="264" font-size="16" font-weight="700" fill="#b45309">56</text>
+    <text x="600" y="283" font-size="10.5" fill="#5b6b84">预填建议 + 确认</text>
+
+    <rect x="774" y="222" width="180" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="788" y="244" font-size="11.5" font-weight="700" fill="#475569">Reject-OOD</text>
+    <text x="788" y="264" font-size="16" font-weight="700" fill="#475569">77</text>
+    <text x="788" y="283" font-size="10.5" fill="#5b6b84">未知故障兜底转人工</text>
+
+    <text x="26" y="322" font-size="10.5" fill="#64748b">工单数字为 480 条冻结策略回测上的出口分布（合规合成验证域）；新闻数字见 docs/reports/routing_simulation.md</text>
+  </g>
+</svg>

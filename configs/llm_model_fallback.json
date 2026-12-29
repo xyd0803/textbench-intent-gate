@@ -1,0 +1,13 @@
+{
+  "version": "1.1",
+  "primary": "deepseek-v4.1-flash-1017",
+  "fallback_sequence": [
+    "deepseek-v4-flash-0731",
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-pro",
+    "deepseek-v4.1-flash"
+  ],
+  "token_budget_per_model": "1M",
+  "trigger": ["access denied", "good standing", "insufficient", "quota", "balance"],
+  "policy": "仅当网关返回账户/额度被拒时按序切换模型；每个模型独立 1M token 额度；切换后从断点续跑，不重复已完成批次；不降低三道门禁与人工抽检 ≥95% 阈值。"
+}

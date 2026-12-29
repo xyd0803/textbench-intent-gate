@@ -1,0 +1,144 @@
+version: '1.0'
+policy_id: workorder-routing-v1
+generated_at: workorder-calib-20261229T025716Z
+calibration_run_id: workorder-calib-20261229T025716Z
+calibration_policy_fingerprint: 6c4af1beaa772366ba772d40dfceef74ecf0cf2af27a921f9152f5afbf93aacb
+domain: 制造业设备/质量工单分派（P2 合规合成验证域，非真实生产工单）
+calibration_contract:
+  source: workorder dev_calib
+  calib_rows: 218
+  holdout_rows: 193
+  train_rows: 468
+  seed: 20261229
+  test_touched: false
+  stress_touched: false
+  news_thresholds_reused: false
+  news_fingerprint_reused: false
+  method_note: P(correct) 置信度二分类校准（logit(pmax) Platt / isotonic），不宣称完整温度缩放
+ece_gate:
+  max_holdout_ece: 0.1
+  holdout_ece: 0.148824
+  status: FAIL
+calibrator:
+  selected: isotonic_pmax
+  params:
+    isotonic_pmax:
+      X_thresholds:
+      - 0.13370697708871887
+      - 0.16484040103327408
+      - 0.16791656714617775
+      - 0.34969033106282993
+      - 0.34971129876590684
+      - 0.3509760003475387
+      - 0.366378871090517
+      - 0.611144800272228
+      - 0.6129916910316885
+      - 0.7725705231496075
+      - 0.7772227045316152
+      - 0.9384920370625588
+      y_thresholds:
+      - 0.3
+      - 0.3
+      - 0.4603174603174604
+      - 0.4603174603174604
+      - 0.5
+      - 0.5
+      - 0.5416666666666666
+      - 0.5416666666666666
+      - 0.5609756097560976
+      - 0.5609756097560976
+      - 1.0
+      - 1.0
+  candidates:
+    raw_pmax:
+      calib_ece: 0.129578
+      holdout_ece: 0.211621
+    platt_pmax:
+      calib_ece: 0.102599
+      holdout_ece: 0.232794
+    isotonic_pmax:
+      calib_ece: 0.0
+      holdout_ece: 0.148824
+  input_signal: lr.probs_max
+  output: P(correct)
+thresholds:
+  tau_accept: 0.3
+  tau_uncertain: 0.295
+  max_false_reject_accept: 0.05
+  max_false_reject_uncertain: 0.02
+  monotonicity_fix: discrete_calibrator_tie_downgraded
+cost_aware:
+  per_class_cost_shift_enabled: false
+  fallback: tau_base（dev_calib 各类 <30 条，按 workorder_cost_matrix.yaml 契约回退）
+  cost_matrix_version: workorder-cost-matrix-v1
+exits:
+  accept: Accept-ID
+  non_accept:
+  - Clarify
+  - Reject-OOD
+  semantics:
+    accept_id: conf >= tau_accept 且非安全红线类目：高置信自动派单候选
+    clarify: tau_uncertain <= conf < tau_accept，或 conf < tau_uncertain 但 OOD 证据不足：预填建议确认/补问
+    reject_ood: conf < tau_uncertain 且存在 OOD 证据：未知类型兜底转人工
+  hard_rule: 不凭域内单一置信度宣称域外；SAFETY_HAZARD 安全红线覆盖置信度，强制人工复核
+  safety_hard_rule:
+    class_id: SAFETY_HAZARD
+    never_auto_dispatch: true
+    action: 强制人工复核；即使 conf >= tau_accept 也不得自动派单
+    log_reason: safety_hard_rule_hit
+    keywords:
+    - 联锁
+    - 急停
+    - 焦味
+    - 漏电
+    - 气体泄漏
+    - 安全门
+    - 光栅
+    - 冒烟
+    - 明火
+ood_evidence:
+  signals:
+  - domain_signal_zero_hit
+  - cross_class_rule_conflict
+  - template_outlier
+  - high_risk_keyword
+  - insufficient_info
+  - prompt_injection
+  - keyword_mislead
+  - negation_trap
+  source: workorder_classes.yaml + 规则冲突 + SimHash 距 train 簇
+auto_dispatch_authorized: false
+gate_note: holdout ECE 0.148824 > 0.1：fail-closed，拒绝注册自动档位；S6 仅作诊断性回测，不授权自动派单
+tiers:
+  registered: []
+  excluded:
+  - name: tfidf_lr
+    reason: holdout ECE 0.148824 > 0.1
+  degradation: ECE >0.10 时拒绝自动档位（fail-closed）
+logging:
+  contains_text: false
+  fields:
+  - run_id
+  - policy_id
+  - policy_fingerprint
+  - tier
+  - outcome
+  - calibrated_conf
+  - threshold_version
+  - ood_signals
+  - rule_version
+  - cost_matrix_version
+  - degradation_reason
+  forbidden:
+  - text
+  - title
+  - raw_probs
+  - parent_id
+split_fingerprints:
+  dev_calib.jsonl: 7da4e17c6454c0ef3f7143d80d18c1fc7fc0ce6820f56971aec4db0a59ee89e2
+  dev_holdout.jsonl: 2d575cb86b5357ad999cb2b832f661539938c40a083df115bcbd515eb22f0d0c
+  quarantine.jsonl: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  stress.jsonl: 8762b05b3910da50cf70896e1db39a2d65294606b390f03488235da11d0995c8
+  test.jsonl: 536739c8a0b8b9b14918c7704a6ce2546d8e91f70fe2596e00f6093df1f1af12
+  train.jsonl: aa4138039c688564bdb6810f51f32655da808af3a466665332f96a64236e8964
+

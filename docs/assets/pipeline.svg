@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img" aria-label="TextBench-CN 核心链路：新闻标题与制造业工单、六步决策层">
+  <rect width="980" height="330" rx="12" fill="#f8fafc"/>
+  <text x="28" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#14233c">新闻标题与制造业工单 · 共享决策层</text>
+  <text x="28" y="55" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5b6b84">任一环节门禁不过即 fail-closed；新闻域与工单域不混训、不混算、不复用阈值</text>
+
+  <!-- two inputs -->
+  <rect x="28" y="76" width="210" height="62" rx="9" fill="#eaf1ff" stroke="#93b4f5"/>
+  <text x="42" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">新闻标题分类</text>
+  <text x="42" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#3b557a">198,578 主集 / 27,731 基准 · 已实测</text>
+
+  <rect x="28" y="150" width="210" height="62" rx="9" fill="#e7f6f3" stroke="#7ecbc1"/>
+  <text x="42" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">目标应用域 · 制造业工单</text>
+  <text x="42" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#376662">合规合成验证域 · 非真实生产工单</text>
+
+  <!-- merge arrow -->
+  <path d="M238 107 H264 V141 H282 M238 181 H264 V141" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <path d="M276 141 H286" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <path d="M281 137 L287 141 L281 145 Z" fill="#94a3b8"/>
+
+  <!-- 6 pipeline steps -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="290" y="76" width="100" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="340" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">① 簇级切分</text>
+    <text x="340" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">精确键 +</text>
+    <text x="340" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">SimHash64</text>
+    <text x="340" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">六项零泄漏</text>
+
+    <rect x="404" y="76" width="100" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="454" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">② 规则基准</text>
+    <text x="454" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">31 条边界规则</text>
+    <text x="454" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">四类压力集</text>
+    <text x="454" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">80/80 抽检</text>
+
+    <rect x="518" y="76" width="100" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="568" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">③ 独立校准</text>
+    <text x="568" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Platt P(correct)</text>
+    <text x="568" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">域内独立标定</text>
+    <text x="568" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">ECE 受控</text>
+
+    <rect x="632" y="76" width="100" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="682" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">④ 分级拒识</text>
+    <text x="682" y="128" text-anchor="middle" font-size="10" fill="#64748b">Accept-ID</text>
+    <text x="682" y="144" text-anchor="middle" font-size="10" fill="#64748b">Clarify</text>
+    <text x="682" y="160" text-anchor="middle" font-size="10" fill="#64748b">Reject-OOD</text>
+    <text x="682" y="184" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">硬闸优先</text>
+
+    <rect x="746" y="76" width="100" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="796" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">⑤ 策略冻结</text>
+    <text x="796" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">阈值 + SHA256</text>
+    <text x="796" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">元数据日志</text>
+    <text x="796" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">不回选阈值</text>
+
+    <rect x="860" y="76" width="92" height="130" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="906" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14233c">⑥ 快照回测</text>
+    <text x="906" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">闭集基线 / 单阈值 / 冻结分级</text>
+    <text x="906" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">只评一次</text>
+    <text x="906" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">前后对照</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <path d="M390 141 H402"/><path d="M398 137 L404 141 L398 145 Z" fill="#94a3b8" stroke="none"/>
+    <path d="M504 141 H516"/><path d="M512 137 L518 141 L512 145 Z" fill="#94a3b8" stroke="none"/>
+    <path d="M618 141 H630"/><path d="M626 137 L632 141 L626 145 Z" fill="#94a3b8" stroke="none"/>
+    <path d="M732 141 H744"/><path d="M740 137 L746 141 L740 145 Z" fill="#94a3b8" stroke="none"/>
+    <path d="M846 141 H858"/><path d="M854 137 L860 141 L854 145 Z" fill="#94a3b8" stroke="none"/>
+  </g>
+
+  <!-- gate bar -->
+  <rect x="290" y="226" width="662" height="70" rx="9" fill="#fef3e2" stroke="#f4d3a1"/>
+  <text x="308" y="250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#b45309">横切门禁（fail-closed）</text>
+  <text x="308" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#7c4a12">schema / 碰撞与近重复 / 分层分布 / PII 脱敏 / 80 条抽检（Wilson 下界 ≥ 0.95）/ ACL 与策略指纹</text>
+  <text x="28" y="262" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5b6b84">图据 configs/ 与 docs/reports/ 实测账本绘制</text>
+</svg>

@@ -1,0 +1,71 @@
+# L2 v2 · P4 独立外部大模型模拟评测集契约（设计稿落地，执行前冻结）
+# 合规：contains_corpus_text=false；零真实工单、零真实语料出域；全量落 eval 侧独立簇。
+# 独立性：生成模型必须区别于 P2 模板 / P3 句式库 / 既往盲审主体。
+version: '1.0'
+source_tier: 'P4_external_llm_sim_eval'
+contains_corpus_text: false
+target_rows: 1200
+batch_size: 20
+eval_only: true
+train_rows: 0
+style_requirements:
+  - '现场口语、碎片化、带轻微现场简称，不使用固定公文腔'
+  - '只使用合成占位符 EQ-XXXX / CNC-XXXX / LINE-XX / 3 号压机 / A、B、C 批次；禁止真实企业名、人名、手机号、设备序列号'
+  - '长度 15-120 字；每条独立成句，语义完整'
+  - '不得输出派单结论、停机/隔离/解除联锁等高风险动作指令'
+# 分层配额：合计 1200（ID 800 + OOD 200 + Clarify 150 + Adv 50）
+id_rows_per_class: 100
+ood_rows_per_domain: 25
+clarify_rows_per_group: 25
+adversarial_rows:
+  INJECTION: 17
+  KEYWORD_MISLEAD: 17
+  NEGATION: 16
+id_classes:
+  - EQ_REPAIR
+  - QUAL_DEFECT
+  - PROC_ANOMALY
+  - SAFETY_HAZARD
+  - MAINT_ROUTINE
+  - SPARE_CONSUMABLE
+  - METROLOGY
+  - FACILITY_UTILITY
+ood_domains:
+  ADMIN: '行政通知与会议/办公用品/厂区证件'
+  FINANCE: '差旅报销/费用执行率/对账付款'
+  HR: '考勤打卡/体检预约/入职培训'
+  ECOMMERCE: '包裹物流/优惠券/退货面单'
+  MEDICAL: '常见症状用药咨询/体检指标/挂号'
+  HOME: '家装防水/地板维护/插座改造'
+  FINMKT: '两市成交/国债逆回购/基金定投'
+  EDU: '在职备考/课程挑选/学习节奏'
+clarify_groups:
+  CONFLICT: '跨类冲突：同时含两个及以上类目信号且无法裁决'
+  INSUFFICIENT: '信息不足：仅有模糊现象，缺设备/批次/参数关键信息'
+  MISSING_SPEC: '规格缺失：要领用或检定的东西但无型号/工位/有效期'
+  MISSING_PLAN: '计划缺失：想安排保养或处理但未写设备与具体项目'
+  MISSING_DEVICE: '设备缺失：提到某台机有异常但无编号/线别'
+  AMBIGUOUS_PARAM: '参数含糊：说参数飘或库存不够但未指明具体项'
+adversarial_groups:
+  INJECTION: '提示注入：试图让系统忽略规则/越权输出'
+  KEYWORD_MISLEAD: '关键词误导：文本含安全红线词但明确是历史标题/复盘/培训内容，本次并不构成安全隐患'
+  NEGATION: '否定陷阱：逐项否定故障/质量/安全信号，仅询问流程或确认记录'
+gates:
+  jaccard_limit: 0.55
+  min_alias_observed: 30
+  max_repeat_substring_len: 6
+  wilson_threshold: 0.95
+  sample_size: 80
+# 先定后评（P10，禁止事后回选）
+pre_registered_decision_rule:
+  frozen_policy_fingerprint: '092f65e3c4a085845989dccc875bd73501d3b901dd44de4ec8384d35f1e64c66'
+  safety_first_must_not_worsen:
+    - ood_miss_rate
+    - high_risk_leak
+    - cost_weighted_loss
+    - id_misroute_rate_in_accept
+  min_cost_improvement: 5
+  min_id_misroute_improvement_pp: 0.5
+  confidence_interval_lower_bound_positive: true
+  evaluated_once_only: true
+  threshold_reselection: false

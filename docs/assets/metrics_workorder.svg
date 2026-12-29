@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="工单合成验证域指标提升：闭集基线、单阈值与冻结分级策略对照">
+  <rect width="920" height="380" rx="12" fill="#f8fafc"/>
+  <text x="26" y="32" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#14233c">制造业工单合成验证域 · 加入硬闸与代价感知后的效果</text>
+  <text x="26" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5b6b84">test 256 + stress 224 = 480 条，冻结策略只评一次；P2 合规合成验证域，非真实生产工单</text>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Panel 1: 接受档内误派率 -->
+    <rect x="24" y="68" width="280" height="238" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="42" y="94" font-size="13" font-weight="700" fill="#14233c">接受档内误派率 ↓</text>
+    <text x="42" y="111" font-size="10.5" fill="#64748b">自动派出去的单子里派错的比例</text>
+    <line x1="42" y1="252" x2="286" y2="252" stroke="#cbd5e1"/>
+    <!-- scale 5% -> 120px -->
+    <rect x="70" y="156" width="42" height="96" rx="4" fill="#cbd5e1"/>
+    <text x="91" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">3.99%</text>
+    <rect x="142" y="169" width="42" height="83" rx="4" fill="#93b4f5"/>
+    <text x="163" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">3.46%</text>
+    <rect x="214" y="205" width="42" height="47" rx="4" fill="#0f766e"/>
+    <text x="235" y="197" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">1.97%</text>
+    <text x="91" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">基线</text>
+    <text x="163" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">单阈值</text>
+    <text x="235" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">冻结分级</text>
+    <text x="42" y="292" font-size="10.5" fill="#0f766e">相对基线降 50.6%</text>
+
+    <!-- Panel 2: OOD 漏拒率 -->
+    <rect x="320" y="68" width="280" height="238" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="338" y="94" font-size="13" font-weight="700" fill="#14233c">OOD 漏拒率 ↓</text>
+    <text x="338" y="111" font-size="10.5" fill="#64748b">域外输入被误当成域内处理的比例</text>
+    <line x1="338" y1="252" x2="582" y2="252" stroke="#cbd5e1"/>
+    <!-- scale 100% -> 120px -->
+    <rect x="366" y="132" width="42" height="120" rx="4" fill="#cbd5e1"/>
+    <text x="387" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">100%</text>
+    <rect x="438" y="180" width="42" height="72" rx="4" fill="#f4b860"/>
+    <text x="459" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">60%</text>
+    <rect x="510" y="249" width="42" height="3" rx="1.5" fill="#0f766e"/>
+    <text x="531" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">0%</text>
+    <text x="387" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">基线</text>
+    <text x="459" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">单阈值</text>
+    <text x="531" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">冻结分级</text>
+    <text x="338" y="292" font-size="10.5" fill="#0f766e">H2 硬闸拦下全部 OOD 与高风险项</text>
+
+    <!-- Panel 3: 代价加权损失 -->
+    <rect x="616" y="68" width="280" height="238" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="634" y="94" font-size="13" font-weight="700" fill="#14233c">代价加权损失 ↓</text>
+    <text x="634" y="111" font-size="10.5" fill="#64748b">错派代价 × 错派数 + 漏拒与模糊接受惩罚</text>
+    <line x1="634" y1="252" x2="878" y2="252" stroke="#cbd5e1"/>
+    <!-- scale 1000 -> 120px -->
+    <rect x="662" y="132" width="42" height="120" rx="4" fill="#cbd5e1"/>
+    <text x="683" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">999</text>
+    <rect x="734" y="176" width="42" height="76" rx="4" fill="#93b4f5"/>
+    <text x="755" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">636</text>
+    <rect x="806" y="242" width="42" height="10" rx="4" fill="#0f766e"/>
+    <text x="827" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">85</text>
+    <text x="683" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">基线</text>
+    <text x="755" y="270" text-anchor="middle" font-size="10.5" fill="#64748b">单阈值</text>
+    <text x="827" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">冻结分级</text>
+    <text x="634" y="292" font-size="10.5" fill="#0f766e">相对基线降 91.5%，高风险漏放 0</text>
+  </g>
+
+  <rect x="24" y="318" width="872" height="36" rx="8" fill="#e7f6f3" stroke="#bfe4dd"/>
+  <text x="40" y="341" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#0f5d56">代价是更高的人工复核：人工负担率 0% → 10.63% → 33.96%；冻结分级出口分布 Accept-ID 317 / HumanReview-Safety 30 / Clarify 56 / Reject-OOD 77</text>
+  <text x="26" y="370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#64748b">来源：docs/reports/workorder_v2_backtest_comparison.md　｜　策略 workorder-routing-v2 · 092f65e3...64c66</text>
+</svg>

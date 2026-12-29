@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "purpose": "独立模拟评测集契约指纹清单；与基础及自然度增强清单独立维护",
+  "base_contract_fingerprints_sha256": "1522227d925bb4a57666dd39ec3e1c95849ab5a1e95312de6ec1ea70e4331556",
+  "contracts": {
+    "workorder_p4_sim_eval.yaml": "59f8b9f2a2908a946286da2de762387408e5ac25f253ddc53d4d633ac6d6727f"
+  }
+}

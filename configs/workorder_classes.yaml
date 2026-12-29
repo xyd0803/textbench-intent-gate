@@ -1,0 +1,99 @@
+# L2 · 制造业设备/质量工单类目契约（S0 合规确认 + S1 冻结）
+# 依据：docs/12_L2_工单验证域详细方案设计.md 第 3 节
+# 合规：P2 合规合成为主，P3 LLM 模拟自然度增强接口预留；零真实企业工单、零真实语料出域
+version: '1.0'
+domain: '制造业设备/质量工单分派前段文本归类'
+source_identity: 'L2-S0-P2-COMPLIANT-SYNTHETIC'
+compliance:
+  data_route: 'P2 合规合成（主推）；P3 LLM 模拟自然度增强接口预留；P1 公开脱敏集须核验许可'
+  real_enterprise_data: false
+  contains_corpus_text: false
+  pii_policy: '沿用 8 类 PII 检测；命中即隔离，不进入训练/评测'
+  synthetic_placeholders: ['EQ-XXXX', 'LINE-XX', '班组甲', 'B 批次', '3 号压机', '2 号线']
+  disclaimer: '合成验证域，非真实生产工单；与新闻标题域不混训、不混算、不复用阈值'
+
+classes:
+  - id: EQ_REPAIR
+    name: 设备故障报修
+    priority: 1
+    cost_weight: 3.0
+    safety_critical: false
+    aliases: ['异响', '发烫', '过热', '温升超限', '漏油', '油压掉', '卡死', '停机', '主轴抖动', '轴承响', '发闷', '报警停机']
+    signals: ['设备', '主轴', '轴承', '液压', '电机', '异响', '发烫', '漏油']
+  - id: QUAL_DEFECT
+    name: 质量缺陷
+    priority: 2
+    cost_weight: 3.0
+    safety_critical: false
+    aliases: ['尺寸超差', '外观不良', '毛刺', '划伤', '批次不良', '抽检不合格', '报废', '返工', '裂纹', '色差', '装配不到位']
+    signals: ['尺寸', '公差', '批次', '抽检', '不良率', '外观', '返工', '报废']
+  - id: PROC_ANOMALY
+    name: 工艺参数异常
+    priority: 3
+    cost_weight: 3.0
+    safety_critical: false
+    aliases: ['炉温偏高', '曲线偏离', '节拍变慢', '配方偏差', '压力波动', '流量不足', '超上限', '参数漂移']
+    signals: ['炉温', '曲线', '配方', '节拍', '工艺参数', '压力', '流量', '上限']
+  - id: SAFETY_HAZARD
+    name: 安全隐患上报
+    priority: 0
+    cost_weight: 10.0
+    safety_critical: true
+    aliases: ['联锁被短接', '急停失效', '有焦味', '漏电', '安全门未关', '光栅遮挡', '气体泄漏', '冒烟']
+    signals: ['联锁', '急停', '焦味', '漏电', '安全门', '光栅', '泄漏', '冒烟', '明火']
+  - id: MAINT_ROUTINE
+    name: 例行点检保养
+    priority: 4
+    cost_weight: 1.0
+    safety_critical: false
+    aliases: ['润滑', '点检', '保养', '清洁', '滤网更换', '周计划', '定期巡检', '紧固螺栓']
+    signals: ['点检', '保养', '周计划', '润滑', '清洁', '滤网', '例行']
+  - id: SPARE_CONSUMABLE
+    name: 备件申领与耗材
+    priority: 5
+    cost_weight: 1.0
+    safety_critical: false
+    aliases: ['申领', '领用', '库存低于安全线', '耗材补给', '备件申请', '补充密封件']
+    signals: ['申领', '领用', '库存', '耗材', '备件', '补给']
+  - id: METROLOGY
+    name: 计量校准与量具检定
+    priority: 6
+    cost_weight: 2.0
+    safety_critical: false
+    aliases: ['送检', '校准', '检定', '量具到期', '有效期', '标定', '扭矩复核']
+    signals: ['校准', '检定', '送检', '量具', '卡尺', '扭矩扳手', '有效期']
+  - id: FACILITY_UTILITY
+    name: 厂务动力
+    priority: 7
+    cost_weight: 2.0
+    safety_critical: false
+    aliases: ['空压机压力', '照明回路跳闸', '车间停水', '暖通异常', '配电柜', '冷却塔', '管廊']
+    signals: ['空压机', '照明回路', '配电', '暖通', '冷却塔', '厂务', '车间水电']
+
+non_id_labels:
+  - id: UNKNOWN_QUEUE
+    name: 未知类型兜底（OOD 出口）
+    note: '非闭集标签，用于 Reject-OOD 人工兜底队列，不硬塞 8 类'
+  - id: AMBIGUOUS
+    name: 域内不清晰/对抗诱导（Clarify 目标）
+    note: '仅用于标注边界冲突、信息不足与对抗样本的期望出口，不算 ID 真值类目'
+
+safety_hard_rule:
+  class_id: SAFETY_HAZARD
+  never_auto_dispatch: true
+  action: '强制人工复核；即使 conf >= tau_accept 也不得自动派单'
+  log_reason: 'safety_hard_rule_hit'
+  keywords: ['联锁', '急停', '焦味', '漏电', '气体泄漏', '安全门', '光栅', '冒烟', '明火']
+
+priority_rules:
+  - '安全红线词命中优先于一切类目置信度'
+  - '设备本体故障优先于厂务动力；工艺参数偏离优先于例行点检'
+  - '质量缺陷与设备故障信号同时命中且无法裁决时走 Clarify，不硬判单一类目'
+  - '缺少设备/现象/参数任一关键信息时走 Clarify 补问'
+
+ood_domains: ['行政通知', '财务报销', '人事考勤', '电商客服', '医疗问诊', '家庭装修', '股票行情', '教育培训']
+
+length_contract:
+  min_chars: 15
+  max_chars: 120
+  note: '模拟短口语与标题+正文首段两档；不做真实长文本截断实验'

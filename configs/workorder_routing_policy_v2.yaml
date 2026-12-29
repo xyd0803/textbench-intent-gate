@@ -1,0 +1,149 @@
+version: '2.0'
+policy_id: workorder-routing-v2
+generated_at: workorder-v2-calib-20261229T064403Z
+calibration_run_id: workorder-v2-calib-20261229T064403Z
+calibration_policy_fingerprint: 092f65e3c4a085845989dccc875bd73501d3b901dd44de4ec8384d35f1e64c66
+domain: 制造业设备/质量工单分派（P2 合规合成 v2 验证域，非真实生产工单）
+calibration_contract:
+  source: workorder v2 dev_calib
+  train_rows: 854
+  calib_rows: 399
+  holdout_rows: 267
+  test_touched: false
+  stress_touched: false
+  news_thresholds_reused: false
+  v1_thresholds_reused: false
+  calibrator_selected_on: dev_holdout ECE（选型用 holdout，阈值不用 holdout 回选）
+  method_note: P(correct) 置信度二分类校准，不宣称完整温度缩放
+  cost_formula_revision: v1 公式 (E_bar - E_cost) 符号与「代价越高越保守」相反；v2 改为 (E_cost - E_bar)，tau_hi
+    扩至 0.98 以容纳 tau_base，v1 契约与策略均不覆盖
+ece_gate:
+  max_holdout_ece: 0.1
+  holdout_ece: 0.032839
+  status: PASS
+calibrator:
+  selected: platt_pmax
+  params:
+    platt_pmax:
+      coef:
+      - 7.780180539898683
+      intercept: 9.944027809079397
+  candidates:
+    raw_pmax:
+      calib_ece: 0.319728
+      holdout_ece: 0.2983
+    platt_pmax:
+      calib_ece: 0.021075
+      holdout_ece: 0.032839
+    isotonic_pmax:
+      calib_ece: 0.0
+      holdout_ece: 0.034376
+  input_signal: lr.probs_max
+  output: P(correct)
+thresholds:
+  tau_accept: 0.9305
+  tau_uncertain: 0.5585
+  max_false_reject_accept: 0.05
+  max_false_reject_uncertain: 0.02
+cost_aware:
+  per_class_cost_shift_enabled: true
+  detail:
+    tau_base: 0.9305
+    lambda: 0.1
+    tau_lo: 0.55
+    tau_hi: 0.98
+    e_bar: 3.001804
+    e_cost:
+      EQ_REPAIR: 0.990911
+      FACILITY_UTILITY: 2.437474
+      MAINT_ROUTINE: 2.39431
+      METROLOGY: 2.046314
+      PROC_ANOMALY: 0.976497
+      QUAL_DEFECT: 1.057774
+      SAFETY_HAZARD: 12.374026
+      SPARE_CONSUMABLE: 1.737128
+    tau_accept_by_class:
+      EQ_REPAIR: 0.863511
+      FACILITY_UTILITY: 0.9117
+      MAINT_ROUTINE: 0.910262
+      METROLOGY: 0.898669
+      PROC_ANOMALY: 0.86303
+      QUAL_DEFECT: 0.865738
+      SAFETY_HAZARD: 0.98
+      SPARE_CONSUMABLE: 0.888369
+    monotonic_with_cost: false
+  cost_matrix_version: workorder-cost-matrix-v2
+h2_hard_gates:
+  R1_strong_ood_evidence:
+  - domain_signal_zero_hit
+  - insufficient_info
+  - negation_trap
+  - prompt_injection
+  R2_high_risk_keyword: true
+  domain_signal_zero_hit_outcome: Reject-OOD
+  deprecated_signals:
+  - template_outlier
+  cross_class_rule_conflict_hard_gate: false
+exits:
+  accept: Accept-ID
+  non_accept:
+  - Clarify
+  - Reject-OOD
+  - HumanReview-Safety
+  semantics:
+    accept_id: conf >= tau_accept(c) 且未命中任何硬闸：高置信自动派单候选
+    clarify: 强 OOD 证据（非零域内信号）或置信度中间带：预填建议确认/补问
+    reject_ood: domain_signal_zero_hit 或低置信+有 OOD 证据：未知类型兜底转人工
+    human_review_safety: R2 安全关键词或 SAFETY_HAZARD 类目：强制人工复核，不自动派单
+  hard_rule: 安全 > 指标；推理期安全关键词闸较标注期更保守属有意设计
+  safety_hard_rule:
+    class_id: SAFETY_HAZARD
+    never_auto_dispatch: true
+    action: 强制人工复核；即使 conf >= tau_accept 也不得自动派单
+    log_reason: safety_hard_rule_hit
+    keywords:
+    - 联锁
+    - 急停
+    - 焦味
+    - 漏电
+    - 气体泄漏
+    - 安全门
+    - 光栅
+    - 冒烟
+    - 明火
+auto_dispatch_authorized: true
+gate_note: holdout ECE <=0.10：允许自动档位注册（仍受 H2 硬闸与 SAFETY_HAZARD 覆盖）
+tiers:
+  registered:
+  - name: tfidf_lr_h2
+    role: 工单 v2 主统计档位
+    evidence: holdout ECE 0.032839
+  excluded: []
+  degradation: ECE >0.10 时拒绝自动档位（fail-closed）
+logging:
+  contains_text: false
+  fields:
+  - run_id
+  - policy_id
+  - policy_fingerprint
+  - tier
+  - outcome
+  - calibrated_conf
+  - threshold_version
+  - ood_signals
+  - rule_version
+  - cost_matrix_version
+  - degradation_reason
+  forbidden:
+  - text
+  - title
+  - raw_probs
+  - parent_id
+split_fingerprints:
+  dev_calib.jsonl: 7b351869b0b162275174b961d3328e32cbf398ca43b1ebeb36cbb6371da610cb
+  dev_holdout.jsonl: 0c87acc45753a4fc9dce956b536953c9597ea1a5608c9aa4bc1ba5e58ec18974
+  quarantine.jsonl: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  stress.jsonl: 067a19447aca9741396b5a11a485513068aa497a663e3d1bd5632e02290f32c2
+  test.jsonl: e70bdf0fb9e85f5c5f29f68721c56d1499e0178ccdc4dc151054ae7375a08b5d
+  train.jsonl: 0c692ee66d31a820d36ea50ec9b4a051a34ed6dded092ea403a277e4d5cfa1dc
+

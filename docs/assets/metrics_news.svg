@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="新闻域指标提升：Platt 校准 ECE 与 S0/S1/S2 拒识效果对照">
+  <rect width="920" height="370" rx="12" fill="#f8fafc"/>
+  <text x="26" y="32" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#14233c">新闻标题分类 · 指标提升</text>
+  <text x="26" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5b6b84">数字来自冻结报告，test 9928 + ood 5799 同口径；阈值在独立校准集标定，测试集只评一次</text>
+
+  <!-- Left panel: ECE -->
+  <rect x="24" y="68" width="416" height="248" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+  <text x="42" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#14233c">Platt 校准前后 · holdout ECE</text>
+  <text x="42" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#64748b">ECE 越低，输出的 P(correct) 越可信</text>
+  <line x1="42" y1="266" x2="416" y2="266" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- bars: scale 0.07 -> 130px -->
+  <rect x="92" y="153" width="86" height="113" rx="5" fill="#cbd5e1"/>
+  <text x="135" y="145" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#475569">0.060507</text>
+  <text x="135" y="285" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#475569">校准前 raw_pmax</text>
+
+  <rect x="258" y="258" width="86" height="8" rx="4" fill="#0f766e"/>
+  <text x="301" y="249" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#0f766e">0.004315</text>
+  <text x="301" y="285" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#475569">校准后 platt_pmax</text>
+
+  <rect x="42" y="298" width="380" height="0" fill="none"/>
+  <text x="42" y="302" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#0f766e">↓ 92.9%　零阈值回选，ECE 下降后冻结 0.639 / 0.5065</text>
+
+  <!-- Right panel: S0 / S1 / S2 -->
+  <rect x="456" y="68" width="440" height="248" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+  <text x="474" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#14233c">策略快照对照</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#64748b">
+    <rect x="474" y="104" width="10" height="10" rx="2" fill="#d97706"/>
+    <text x="489" y="113">OOD 漏拒率（越低越好）</text>
+    <rect x="666" y="104" width="10" height="10" rx="2" fill="#2563eb"/>
+    <text x="681" y="113">域内误拒率（误拒预算 ≤ 5%）</text>
+  </g>
+  <line x1="474" y1="266" x2="876" y2="266" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- scale: 100% -> 130px -->
+  <!-- S0 -->
+  <rect x="516" y="136" width="34" height="130" rx="4" fill="#d97706"/>
+  <text x="533" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b45309">100%</text>
+  <rect x="554" y="266" width="34" height="0" fill="#2563eb"/>
+  <text x="571" y="258" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1d4ed8">0%</text>
+  <text x="552" y="285" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#475569">闭集基线</text>
+  <!-- S1 -->
+  <rect x="646" y="257" width="34" height="9" rx="3" fill="#d97706"/>
+  <text x="663" y="249" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b45309">6.81%</text>
+  <rect x="684" y="256" width="34" height="10" rx="3" fill="#2563eb"/>
+  <text x="701" y="248" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">7.78%</text>
+  <text x="682" y="285" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#475569">单阈值 τ=0.5</text>
+  <!-- S2 -->
+  <rect x="776" y="222" width="34" height="44" rx="4" fill="#d97706"/>
+  <text x="793" y="214" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b45309">33.71%</text>
+  <rect x="814" y="259" width="34" height="7" rx="3" fill="#2563eb"/>
+  <text x="831" y="251" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">5.38%</text>
+  <text x="812" y="285" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#0f766e">冻结分级策略</text>
+  <text x="474" y="302" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5b6b84">未追单阈值方案的最高 OS：优先把误拒压回预算内，不确定样本走 Clarify</text>
+
+  <text x="26" y="346" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#64748b">来源：docs/reports/calibration_report.md、docs/reports/backtest_comparison.md　｜　策略指纹 m3-routing-v1 · 9c768d6f...98335</text>
+</svg>

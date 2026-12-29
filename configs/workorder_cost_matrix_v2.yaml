@@ -1,0 +1,112 @@
+version: '2.0'
+policy_id: workorder-routing-v2
+unit: 相对错派代价（相对单位，非金额）
+labels:
+- EQ_REPAIR
+- QUAL_DEFECT
+- PROC_ANOMALY
+- SAFETY_HAZARD
+- MAINT_ROUTINE
+- SPARE_CONSUMABLE
+- METROLOGY
+- FACILITY_UTILITY
+matrix:
+  EQ_REPAIR:
+    EQ_REPAIR: 0
+    QUAL_DEFECT: 4
+    PROC_ANOMALY: 3
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 9
+    SPARE_CONSUMABLE: 6
+    METROLOGY: 5
+    FACILITY_UTILITY: 5
+  QUAL_DEFECT:
+    EQ_REPAIR: 4
+    QUAL_DEFECT: 0
+    PROC_ANOMALY: 4
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 8
+    SPARE_CONSUMABLE: 6
+    METROLOGY: 5
+    FACILITY_UTILITY: 6
+  PROC_ANOMALY:
+    EQ_REPAIR: 3
+    QUAL_DEFECT: 4
+    PROC_ANOMALY: 0
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 8
+    SPARE_CONSUMABLE: 5
+    METROLOGY: 4
+    FACILITY_UTILITY: 5
+  SAFETY_HAZARD:
+    EQ_REPAIR: 20
+    QUAL_DEFECT: 20
+    PROC_ANOMALY: 20
+    SAFETY_HAZARD: 0
+    MAINT_ROUTINE: 30
+    SPARE_CONSUMABLE: 20
+    METROLOGY: 15
+    FACILITY_UTILITY: 15
+  MAINT_ROUTINE:
+    EQ_REPAIR: 6
+    QUAL_DEFECT: 6
+    PROC_ANOMALY: 6
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 0
+    SPARE_CONSUMABLE: 3
+    METROLOGY: 3
+    FACILITY_UTILITY: 4
+  SPARE_CONSUMABLE:
+    EQ_REPAIR: 5
+    QUAL_DEFECT: 5
+    PROC_ANOMALY: 5
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 3
+    SPARE_CONSUMABLE: 0
+    METROLOGY: 3
+    FACILITY_UTILITY: 4
+  METROLOGY:
+    EQ_REPAIR: 4
+    QUAL_DEFECT: 4
+    PROC_ANOMALY: 4
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 3
+    SPARE_CONSUMABLE: 3
+    METROLOGY: 0
+    FACILITY_UTILITY: 4
+  FACILITY_UTILITY:
+    EQ_REPAIR: 5
+    QUAL_DEFECT: 6
+    PROC_ANOMALY: 5
+    SAFETY_HAZARD: 12
+    MAINT_ROUTINE: 4
+    SPARE_CONSUMABLE: 4
+    METROLOGY: 4
+    FACILITY_UTILITY: 0
+threshold_shift:
+  formula: tau_accept(c) = clip(tau_base + lambda * (E_cost(c) - E_bar) / E_bar, tau_lo,
+    tau_hi)
+  lambda: 0.1
+  tau_lo: 0.55
+  tau_hi: 0.98
+  min_calib_per_class: 30
+  fallback_when_insufficient: tau_base
+  estimated_on: workorder calib 集（校准后概率），禁止在 test 上估计
+  monotonicity_required: true
+  safety_override: SAFETY_HAZARD 强制人工复核，不受 tau_accept(c) 影响
+false_reject_budgets:
+  max_false_reject_accept: 0.05
+  max_false_reject_uncertain: 0.02
+  estimated_on: workorder calib 集；holdout 复核
+calibration_contract:
+  source: workorder dev
+  test_touched: false
+  news_thresholds_reused: false
+  forbidden_reuse:
+  - '0.639'
+  - '0.5065'
+  - 9c768d6f9d8d3ee94654b2650daf24ebad2ce945f28ccb015c07fb8b68d98335
+revision_note: v1 公式 tau_base + lambda*(E_bar - E_cost(c))/E_bar 与「错派代价越高->阈值越高」语义相反；v2
+  修正符号为 (E_cost(c) - E_bar)，并将 tau_hi 由 0.90 扩至 0.98 以容纳 tau_base=0.9305（tau_lo 0.55
+  不变）。v1 契约保持冻结不覆盖。
+
