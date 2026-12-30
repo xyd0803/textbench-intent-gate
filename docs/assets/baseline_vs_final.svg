@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 446" width="920" height="446" role="img" aria-label="基线与校准分级拒识效果一览：模型档位、概率校准与两域分级出口的指标变化">
+  <rect width="920" height="446" rx="12" fill="#f8fafc"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="26" y="32" font-size="16" font-weight="700" fill="#14233c">基线 → 校准与分级拒识：效果提升一览</text>
+    <text x="26" y="52" font-size="11.5" fill="#5b6b84">同一防泄漏切分与评测口径；传统模型 + 校准与决策层实现，不含神经网络微调</text>
+
+    <!-- Panel 1: model baselines -->
+    <rect x="24" y="68" width="872" height="180" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="42" y="94" font-size="13" font-weight="700" fill="#14233c">① 模型档位基线 · 新闻标题 test 9,928 条（纯域内）</text>
+    <text x="42" y="111" font-size="10.5" fill="#64748b">同一 char_wb 2–3gram TF-IDF 向量化；灰色为 RF 树模型探针，青色为 LR 主基线</text>
+
+    <!-- Column 1: Accuracy -->
+    <text x="42" y="138" font-size="11.5" font-weight="700" fill="#334155">Accuracy ↑</text>
+    <text x="42" y="156" font-size="10.5" fill="#64748b">RF 基线 67.91%</text>
+    <rect x="42" y="162" width="136" height="9" rx="4" fill="#cbd5e1"/>
+    <text x="186" y="170" font-size="10" fill="#64748b">67.91%</text>
+    <text x="42" y="191" font-size="15" font-weight="700" fill="#0f766e">92.08%</text>
+    <text x="108" y="191" font-size="10" fill="#0f766e">LR</text>
+    <rect x="42" y="198" width="184" height="9" rx="4" fill="#0f766e"/>
+    <text x="234" y="206" font-size="10.5" font-weight="700" fill="#0f766e">+24.17 pp</text>
+
+    <!-- Column 2: Macro-F1 -->
+    <text x="324" y="138" font-size="11.5" font-weight="700" fill="#334155">Macro-F1 ↑</text>
+    <text x="324" y="156" font-size="10.5" fill="#64748b">RF 基线 69.07%</text>
+    <rect x="324" y="162" width="138" height="9" rx="4" fill="#cbd5e1"/>
+    <text x="470" y="170" font-size="10" fill="#64748b">69.07%</text>
+    <text x="324" y="191" font-size="15" font-weight="700" fill="#0f766e">92.09%</text>
+    <text x="390" y="191" font-size="10" fill="#0f766e">LR</text>
+    <rect x="324" y="198" width="184" height="9" rx="4" fill="#0f766e"/>
+    <text x="516" y="206" font-size="10.5" font-weight="700" fill="#0f766e">+23.02 pp</text>
+
+    <!-- Column 3: ECE -->
+    <text x="606" y="138" font-size="11.5" font-weight="700" fill="#334155">ECE ↓（越接近 0 越可信）</text>
+    <text x="606" y="156" font-size="10.5" fill="#64748b">RF 基线 0.4948</text>
+    <rect x="606" y="162" width="198" height="9" rx="4" fill="#cbd5e1"/>
+    <text x="812" y="170" font-size="10" fill="#64748b">0.4948</text>
+    <text x="606" y="191" font-size="15" font-weight="700" fill="#0f766e">0.0628</text>
+    <text x="672" y="191" font-size="10" fill="#0f766e">LR</text>
+    <rect x="606" y="198" width="25" height="9" rx="4" fill="#0f766e"/>
+    <text x="640" y="206" font-size="10.5" font-weight="700" fill="#0f766e">↓ 87.3%</text>
+    <text x="42" y="232" font-size="10.5" fill="#5b6b84">RF 在 sports 类过预测 2.3 倍（F1 52.77% → LR 96.15%），说明缺陷来自高维稀疏特征上的树模型分裂偏置，而非数据切分</text>
+
+    <!-- Panel 2: news calibration + routing -->
+    <rect x="24" y="260" width="428" height="150" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="42" y="286" font-size="13" font-weight="700" fill="#14233c">② 新闻域 · 概率校准与开放域拒识</text>
+    <text x="42" y="303" font-size="10.5" fill="#64748b">校准取独立 holdout；拒识取 test 9,928 + ood 5,799</text>
+    <text x="42" y="328" font-size="11.5" font-weight="700" fill="#334155">校准 ECE ↓</text>
+    <text x="150" y="328" font-size="11.5" fill="#64748b">0.060507</text>
+    <text x="232" y="328" font-size="12" fill="#0f766e">→</text>
+    <text x="252" y="328" font-size="12.5" font-weight="700" fill="#0f766e">0.004315</text>
+    <text x="348" y="328" font-size="10.5" font-weight="700" fill="#0f766e">↓ 92.9%</text>
+    <text x="42" y="353" font-size="11.5" font-weight="700" fill="#334155">OOD 漏拒率 ↓</text>
+    <text x="150" y="353" font-size="11.5" fill="#64748b">100%</text>
+    <text x="232" y="353" font-size="12" fill="#0f766e">→</text>
+    <text x="252" y="353" font-size="12.5" font-weight="700" fill="#0f766e">33.71%</text>
+    <text x="348" y="353" font-size="10.5" font-weight="700" fill="#0f766e">↓ 66.29 pp</text>
+    <text x="42" y="392" font-size="10.5" fill="#5b6b84">误拒率由 0% 升至 5.38%，不确定样本转 Clarify；阈值在独立校准集冻结</text>
+
+    <!-- Panel 3: workorder -->
+    <rect x="468" y="260" width="428" height="150" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="486" y="286" font-size="13" font-weight="700" fill="#14233c">③ 工单合成验证域 · 硬闸与代价感知</text>
+    <text x="486" y="303" font-size="10.5" fill="#64748b">test 256 + stress 224 = 480 条，非真实生产工单</text>
+    <text x="486" y="328" font-size="11.5" font-weight="700" fill="#334155">OOD 漏拒率 ↓</text>
+    <text x="594" y="328" font-size="11.5" fill="#64748b">100%</text>
+    <text x="666" y="328" font-size="12" fill="#0f766e">→</text>
+    <text x="686" y="328" font-size="12.5" font-weight="700" fill="#0f766e">0%</text>
+    <text x="730" y="328" font-size="10.5" fill="#64748b">高风险漏放 0</text>
+    <text x="486" y="353" font-size="11.5" font-weight="700" fill="#334155">接受档误派 ↓</text>
+    <text x="594" y="353" font-size="11.5" fill="#64748b">3.99%</text>
+    <text x="666" y="353" font-size="12" fill="#0f766e">→</text>
+    <text x="686" y="353" font-size="12.5" font-weight="700" fill="#0f766e">1.97%</text>
+    <text x="762" y="353" font-size="10.5" font-weight="700" fill="#0f766e">↓ 50.6%</text>
+    <text x="486" y="392" font-size="10.5" fill="#5b6b84">代价加权损失 999 → 85（↓ 91.5%）；代价是人工负担 0% → 33.96%</text>
+
+    <text x="26" y="430" font-size="10.5" fill="#64748b">来源：docs/reports/baseline_report.md、calibration_report.md、backtest_comparison.md、workorder_v2_backtest_comparison.md　｜　两域分账，测试集只评一次</text>
+  </g>
+</svg>

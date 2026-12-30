@@ -79,6 +79,20 @@
 
 所有数字来自仓库内带 `run_id` 的冻结报告，按域分列，不混算。
 
+### 模型基线与效果提升一览
+
+项目未引入神经网络微调。同一防泄漏切分 `v1` 上的模型档位基线为 TF-IDF + RandomForest 与 TF-IDF + LogisticRegression；后续效果提升来自独立概率校准、开放域拒识与按类目代价偏移的分级决策层。下图把「基线 → 最终」的关键指标放在同一视线内，分域三档对照见后文两张图。
+
+![基线与效果提升一览](docs/assets/baseline_vs_final.svg)
+
+| 模型档位（新闻 test 9,928 条，纯域内） | Accuracy ↑ | Macro-F1 ↑ | ECE ↓ |
+|---|---:|---:|---:|
+| TF-IDF + RandomForest（树模型探针） | 67.9089% | 69.0731% | 0.494781 |
+| TF-IDF + LogisticRegression（主基线） | 92.0830% | 92.0886% | 0.062786 |
+| 变化（LR − RF） | +24.1741 pp | +23.0155 pp | ↓ 87.3% |
+
+标注：Accuracy / Macro-F1 / ECE 均按 `textbench/evaluate.py` 统一计算，ECE 为 10 分箱最大概率校准误差；图中「校准 ECE 0.060507 → 0.004315」取自独立 holdout，与表中 test 集 ECE 分母不同，不作拼接。两域各自校准、分账评测，阈值在独立校准集冻结，测试集只评一次。证据见 `docs/reports/baseline_report.md`、`docs/reports/calibration_report.md`、`docs/reports/backtest_comparison.md` 与 `docs/reports/workorder_v2_backtest_comparison.md`。
+
 **新闻标题（真实数据）**
 
 ![新闻域指标提升](docs/assets/metrics_news.svg)
