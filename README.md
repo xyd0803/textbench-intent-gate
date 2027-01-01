@@ -72,6 +72,7 @@
 | 校准与分级拒识 | 独立校准集、Platt/Isotonic 置信度校准与 ECE、冻结策略指纹、三出口决策与元数据日志 | `calibration` / `routing` / `simulate` / `backtest` |
 | 外部 LLM 合规管线 | 脱敏、ACL、断点续跑、额度轮换、三道门禁与版本化接入；未授权时 fail-closed | `llm-pipeline` / `external-fill` / `promote` / `review` |
 | 工单合成验证域 | 合规合成模板、按类目错误代价偏移、硬闸、独立重标定、冻结回测、槽位搭配守卫与 A/B | `wo-*` 系列（共 14 个命令） |
+| BERT 同口径对照（云端 GPU） | 协议冻结微调、同口径推理与配对检验、对照统计、独立校准与预注册裁决 | `bert_finetune` / `bert_infer` / `bert_compare` / `bert_calibrate` |
 
 `python -m textbench.cli list` 可查看全部 30 个业务模块；各模块也支持 `python -m textbench.<module>` 单独运行，未知命令直接拒绝。
 
@@ -81,7 +82,7 @@
 
 ### 模型基线与效果提升一览
 
-项目未引入神经网络微调。同一防泄漏切分 `v1` 上的模型档位基线为 TF-IDF + RandomForest 与 TF-IDF + LogisticRegression；后续效果提升来自独立概率校准、开放域拒识与按类目代价偏移的分级决策层。下图把「基线 → 最终」的关键指标放在同一视线内，分域三档对照见后文两张图。
+主档位为 TF-IDF + LogisticRegression。同一防泄漏切分 `v1` 上的模型档位基线为 TF-IDF + RandomForest 与 TF-IDF + LogisticRegression；后续效果提升来自独立概率校准、开放域拒识与按类目代价偏移的分级决策层。是否值得引入预训练模型，项目按预注册协议完成了 BERT 同口径对照并给出裁决（见下）。下图把「基线 → 最终」的关键指标放在同一视线内，分域三档对照见后文两张图。
 
 ![基线与效果提升一览](docs/assets/baseline_vs_final.svg)
 
@@ -90,6 +91,12 @@
 | TF-IDF + RandomForest（树模型探针） | 67.9089% | 69.0731% | 0.494781 |
 | TF-IDF + LogisticRegression（主基线） | 92.0830% | 92.0886% | 0.062786 |
 | 变化（LR − RF） | +24.1741 pp | +23.0155 pp | ↓ 87.3% |
+
+![BERT 同口径对照与预注册裁决](docs/assets/bert_verdict.svg)
+
+**BERT 同口径对照（预注册协议，2027-01-01 终局）**：按预注册协议（超参仅 dev 选型、test 只评一次、seed 预注册，协议以微调脚本 SHA256 冻结）云端 GPU 微调 `bert-base-chinese`（17.9 万训练样本），test 上 Macro-F1 **94.1542% vs 92.0886%**（McNemar 精确检验 p=1.6e-16，按簇 bootstrap 95% CI [+1.55, +2.57]pp），独立校准后 holdout ECE 0.006689 达标；但其 softmax 对域外样本严重过置信（p_max 中位 0.9386），独立阈值下的分级路由 OOD 漏拒 **83.39%**（冻结 LR 策略为 33.71%），未过预注册裁决门槛 → **`KEEP_LR`**：线性基线保持主档位，BERT 保留为对照档位留账。分类能力与置信度可用性是两个独立维度。证据见 `docs/reports/bert_b4_calibration.md`（含对照关键数字、裁决表与 post-hoc 归因）。
+
+BERT 对照模块（`textbench/bert_finetune` / `bert_infer` / `bert_compare` / `bert_calibrate`）面向云端 GPU 复跑，需要 torch 与 transformers，不在主链路 CPU 运行时依赖内；协议载体脚本自入库起逐字节不变，以保证报告中的协议指纹可复核。
 
 标注：Accuracy / Macro-F1 / ECE 均按 `textbench/evaluate.py` 统一计算，ECE 为 10 分箱最大概率校准误差；图中「校准 ECE 0.060507 → 0.004315」取自独立 holdout，与表中 test 集 ECE 分母不同，不作拼接。两域各自校准、分账评测，阈值在独立校准集冻结，测试集只评一次。证据见 `docs/reports/baseline_report.md`、`docs/reports/calibration_report.md`、`docs/reports/backtest_comparison.md` 与 `docs/reports/workorder_v2_backtest_comparison.md`。
 
@@ -157,12 +164,12 @@ textbench-intent-gate/
 ├── requirements.txt              # 3 个运行时依赖 + pytest
 ├── showcase.html                 # 单文件离线展示页（0 外部 CDN）
 ├── configs/                      # 21 份配置与契约（含历史版本与指纹清单）
-├── textbench/                    # 44 个 Python 文件：数据底座、生成、校准、路由、CLI
+├── textbench/                    # 48 个 Python 文件：数据底座、生成、校准、路由、BERT 对照、CLI
 ├── tests/                        # 30 个测试文件，141 passed / 1 skipped
 ├── docs/
-│   ├── reports/                  # 66 份冻结报告、账本与抽检表
+│   ├── reports/                  # 47 份冻结报告与账本（含 FAIL 与归档记录）
 │   ├── samples/                  # 小体量人工抽检样例
-│   └── assets/                   # 核心链路图、指标图表、出口流转图、动态演示与展示页截图
+│   └── assets/                   # 核心链路图、指标图表、出口流转图、对照裁决图、动态演示与展示页截图
 └── data/                         # 本地实测产物，不入库（由 .gitignore 排除）
 ```
 
@@ -173,6 +180,7 @@ textbench-intent-gate/
 `showcase.html` 是单文件离线页面，包含场景定位、数据底座、门禁记录、策略快照对照、Risk-Coverage 图、8 条离线决策演示与离线评测清单。想进一步核对细节，可从下面几份材料入手：
 
 - [docs/assets/flow_demo.html](docs/assets/flow_demo.html)：标题命中与工单流转动态演示（单步 / 自动播放 / 速度切换）
+- [docs/reports/bert_b4_calibration.md](docs/reports/bert_b4_calibration.md)：BERT 同口径对照的独立校准、路由仿真与预注册裁决（`KEEP_LR`）
 - [docs/reports/cross_scenario_comparison.md](docs/reports/cross_scenario_comparison.md)：新闻域与工单域的分账口径
 - [docs/reports/workorder_v2_backtest_comparison.md](docs/reports/workorder_v2_backtest_comparison.md)：工单域冻结策略回测与出口分布
 - [docs/reports/workorder_p4_ab_comparison.md](docs/reports/workorder_p4_ab_comparison.md)：独立模拟评测集与先定后评裁决

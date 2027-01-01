@@ -2,7 +2,7 @@
   <rect width="920" height="446" rx="12" fill="#f8fafc"/>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
     <text x="26" y="32" font-size="16" font-weight="700" fill="#14233c">基线 → 校准与分级拒识：效果提升一览</text>
-    <text x="26" y="52" font-size="11.5" fill="#5b6b84">同一防泄漏切分与评测口径；传统模型 + 校准与决策层实现，不含神经网络微调</text>
+    <text x="26" y="52" font-size="11.5" fill="#5b6b84">同一防泄漏切分与评测口径；传统模型 + 校准与决策层实现；BERT 同口径对照与裁决见专图</text>
 
     <!-- Panel 1: model baselines -->
     <rect x="24" y="68" width="872" height="180" rx="10" fill="#ffffff" stroke="#e2e8f2"/>

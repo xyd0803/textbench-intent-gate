@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="BERT 同口径对照与预注册裁决：协议冻结、dev 选型、test 只评一次、独立校准与阈值、三门槛裁决 KEEP_LR">
+  <rect width="920" height="520" rx="12" fill="#f8fafc"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="26" y="32" font-size="16" font-weight="700" fill="#14233c">BERT 同口径对照与预注册裁决：分类能力 ≠ 置信度可用性</text>
+    <text x="26" y="52" font-size="11.5" fill="#5b6b84">同一防泄漏切分 v1 · 同一 test 9,928 条逐条配对 · 协议以脚本 SHA256 冻结，test 只评一次</text>
+
+    <!-- Panel: B1-B5 protocol chain -->
+    <rect x="24" y="68" width="872" height="136" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="42" y="86" font-size="12.5" font-weight="700" fill="#334155">对照协议链（预注册，冻结后不可改）</text>
+
+    <!-- B1 -->
+    <rect x="24" y="96" width="165" height="100" rx="8" fill="#f1f5f9" stroke="#e2e8f2"/>
+    <rect x="34" y="104" width="30" height="16" rx="4" fill="#14233c"/>
+    <text x="40" y="116" font-size="9.5" font-weight="700" fill="#ffffff">B1</text>
+    <text x="70" y="116" font-size="11" font-weight="700" fill="#14233c">协议冻结</text>
+    <text x="34" y="134" font-size="9.5" fill="#64748b">lr 网格 × ≤5 epoch</text>
+    <text x="34" y="150" font-size="9.5" fill="#64748b">seed 20261231</text>
+    <text x="34" y="166" font-size="9.5" fill="#64748b">脚本 SHA256 即指纹</text>
+    <text x="34" y="182" font-size="9.5" fill="#64748b">17.9 万训练样本</text>
+    <path d="M 191 146 L 199 146" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- B2 -->
+    <rect x="201" y="96" width="165" height="100" rx="8" fill="#f1f5f9" stroke="#e2e8f2"/>
+    <rect x="211" y="104" width="30" height="16" rx="4" fill="#14233c"/>
+    <text x="217" y="116" font-size="9.5" font-weight="700" fill="#ffffff">B2</text>
+    <text x="247" y="116" font-size="11" font-weight="700" fill="#14233c">dev 网格选型</text>
+    <text x="211" y="134" font-size="9.5" fill="#64748b">2/3/5e-5 三档网格</text>
+    <text x="211" y="150" font-size="9.5" fill="#0f766e" font-weight="700">dev F1 0.9444 → 5e-5</text>
+    <text x="211" y="166" font-size="9.5" fill="#64748b">超参只看 dev</text>
+    <text x="211" y="182" font-size="9.5" fill="#64748b">test 全程不参与</text>
+    <path d="M 368 146 L 376 146" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- B3 -->
+    <rect x="378" y="96" width="165" height="100" rx="8" fill="#f1f5f9" stroke="#e2e8f2"/>
+    <rect x="388" y="104" width="30" height="16" rx="4" fill="#14233c"/>
+    <text x="394" y="116" font-size="9.5" font-weight="700" fill="#ffffff">B3</text>
+    <text x="424" y="116" font-size="11" font-weight="700" fill="#14233c">test 只评一次</text>
+    <text x="388" y="134" font-size="9.5" fill="#2563eb" font-weight="700">BERT 94.15%</text>
+    <text x="388" y="150" font-size="9.5" fill="#0f766e" font-weight="700">LR 92.09%</text>
+    <text x="388" y="166" font-size="9.5" fill="#64748b">McNemar p=1.6e-16</text>
+    <text x="388" y="182" font-size="9.5" fill="#64748b">CI [+1.55, +2.57]pp</text>
+    <path d="M 545 146 L 553 146" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- B4 -->
+    <rect x="555" y="96" width="165" height="100" rx="8" fill="#f1f5f9" stroke="#e2e8f2"/>
+    <rect x="565" y="104" width="30" height="16" rx="4" fill="#14233c"/>
+    <text x="571" y="116" font-size="9.5" font-weight="700" fill="#ffffff">B4</text>
+    <text x="601" y="116" font-size="11" font-weight="700" fill="#14233c">校准·独立阈值</text>
+    <text x="565" y="134" font-size="9.5" fill="#64748b">isotonic：ECE 0.036→0.0067</text>
+    <text x="565" y="150" font-size="9.5" fill="#64748b">阈值 0.5915 / 0.586</text>
+    <text x="565" y="166" font-size="9.5" fill="#64748b">按误拒预算标定</text>
+    <text x="565" y="182" font-size="9.5" fill="#64748b">不复用 LR 0.639/0.5065</text>
+    <path d="M 722 146 L 730 146" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- B5 -->
+    <rect x="732" y="96" width="164" height="100" rx="8" fill="#f1f5f9" stroke="#e2e8f2"/>
+    <rect x="742" y="104" width="30" height="16" rx="4" fill="#14233c"/>
+    <text x="748" y="116" font-size="9.5" font-weight="700" fill="#ffffff">B5</text>
+    <text x="778" y="116" font-size="11" font-weight="700" fill="#14233c">预注册裁决</text>
+    <text x="742" y="134" font-size="9.5" fill="#0f766e" font-weight="700">g1 ✓ g2 ✓ g3 ✗</text>
+    <text x="742" y="150" font-size="9.5" fill="#b91c1c" font-weight="700">OOD 漏拒 83.39% &gt; 34%</text>
+    <text x="742" y="166" font-size="9.5" fill="#64748b">结构性失败与种子无关</text>
+    <text x="742" y="182" font-size="9.5" fill="#64748b">初筛 FAIL 即终裁</text>
+
+    <!-- Panel: paired comparison -->
+    <rect x="24" y="216" width="872" height="136" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+
+    <!-- Left: test macro-F1 -->
+    <text x="42" y="240" font-size="12.5" font-weight="700" fill="#334155">同口径 test · Macro-F1（纯域内）</text>
+    <text x="42" y="262" font-size="10.5" fill="#64748b">BERT（bert-base-chinese 微调）</text>
+    <rect x="42" y="268" width="405" height="14" rx="7" fill="#2563eb"/>
+    <text x="452" y="279" font-size="10.5" font-weight="700" fill="#2563eb">94.15%</text>
+    <text x="42" y="302" font-size="10.5" fill="#64748b">LR（TF-IDF + LogisticRegression，冻结主档位）</text>
+    <rect x="42" y="308" width="396" height="14" rx="7" fill="#0f766e"/>
+    <text x="443" y="319" font-size="10.5" font-weight="700" fill="#0f766e">92.09%</text>
+    <text x="42" y="342" font-size="10" fill="#5b6b84">逐条配对 McNemar 精确检验 p=1.6e-16 · 按簇 bootstrap 95% CI [+1.55, +2.57]pp</text>
+
+    <!-- Right: OOD miss-reject -->
+    <text x="466" y="240" font-size="12.5" font-weight="700" fill="#334155">分级路由同口径仿真 · OOD 漏拒率（越低越好，门槛 ≤34%）</text>
+    <text x="466" y="262" font-size="10.5" fill="#64748b">BERT（独立校准 + 独立阈值）</text>
+    <rect x="466" y="268" width="359" height="14" rx="7" fill="#b91c1c"/>
+    <text x="830" y="279" font-size="10.5" font-weight="700" fill="#b91c1c">83.39%</text>
+    <text x="466" y="302" font-size="10.5" fill="#64748b">LR（冻结策略 m3-routing-v1）</text>
+    <rect x="466" y="308" width="145" height="14" rx="7" fill="#0f766e"/>
+    <text x="616" y="319" font-size="10.5" font-weight="700" fill="#0f766e">33.71%</text>
+    <line x1="612" y1="250" x2="612" y2="326" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="612" y="246" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">门槛 34%</text>
+    <text x="466" y="342" font-size="10" fill="#5b6b84">域内误拒 3.26%（LR 5.38%）：BERT 域内全面占优，败在域外拒识</text>
+
+    <!-- Panel: verdict -->
+    <rect x="24" y="364" width="872" height="132" rx="10" fill="#ffffff" stroke="#e2e8f2"/>
+    <text x="42" y="388" font-size="12.5" font-weight="700" fill="#334155">B5 裁决（三项门槛须同时满足）</text>
+
+    <rect x="42" y="398" width="190" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+    <text x="52" y="414" font-size="10.5" font-weight="700" fill="#0f766e">g1 分类显著更强 ✓</text>
+    <text x="52" y="430" font-size="9.5" fill="#475569">p=1.6e-16 · +2.06pp</text>
+    <rect x="244" y="398" width="190" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+    <text x="254" y="414" font-size="10.5" font-weight="700" fill="#0f766e">g2 校准后 ECE 达标 ✓</text>
+    <text x="254" y="430" font-size="9.5" fill="#475569">0.006689 ≤ 0.01</text>
+    <rect x="446" y="398" width="190" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+    <text x="456" y="414" font-size="10.5" font-weight="700" fill="#b91c1c">g3 OOD 漏拒超标 ✗</text>
+    <text x="456" y="430" font-size="9.5" fill="#475569">83.39% &gt; 34%</text>
+    <path d="M 642 418 L 652 418" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="656" y="398" width="240" height="40" rx="8" fill="#0f766e"/>
+    <text x="776" y="414" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">KEEP_LR</text>
+    <text x="776" y="430" font-size="9" fill="#d1fae5" text-anchor="middle">主档位维持 TF-IDF + LR · BERT 留作对照档位</text>
+
+    <text x="42" y="456" font-size="10.5" fill="#14233c" font-weight="700">核心发现：BERT 对域外严重过置信——域内 p_max 中位 0.9995 vs OOD 0.9386，两分布高分位大量重叠，仅用域内数据拟合的校准器原理上分不开两域。</text>
+    <text x="42" y="474" font-size="10.5" fill="#5b6b84">分类指标好 ≠ 置信度能当路由信号用；预训练模型接入带拒识路由需 margin / energy / 专用 OOD 检测器等额外手段，列为后续工作，不回改裁决。</text>
+    <text x="42" y="490" font-size="9.5" fill="#64748b">证据：docs/reports/bert_b4_calibration.md（裁决表与 post-hoc 归因）· 协议指纹 sha256:c5da29dc…（bert_finetune.py 自身 SHA256）</text>
+  </g>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>

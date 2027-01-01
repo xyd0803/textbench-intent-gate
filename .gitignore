@@ -68,11 +68,14 @@ Thumbs.db
 !docs/reports/*.md
 !docs/samples/
 !docs/samples/sample_*.jsonl
+docs/reports/*.json
 
 # 本地过程记录材料（仅本地留存）
 docs/01_结构化对话记录.md
 docs/0[0-9]_*.md
 docs/1[0-5]_*.md
+docs/1[6-9]_*.md
+.venv-bert/
 
 # 过程快照与空白抽检表（仅本地留存，不入库）
 docs/reports/*_checklist.md
